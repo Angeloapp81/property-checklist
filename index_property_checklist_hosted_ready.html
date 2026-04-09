@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property Viewing Agenda & Checklist – 10 April 2026</title>
+<meta name="theme-color" content="#0f172a">
+<style>
+  :root{
+    --bg:#f4f6f8;
+    --card:#ffffff;
+    --text:#111827;
+    --muted:#6b7280;
+    --line:#d1d5db;
+    --accent:#0f172a;
+    --soft:#eef2f7;
+    --soft2:#fafbfc;
+    --ok:#0b6b3a;
+    --warn:#8a5a00;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.35;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:18px 14px 40px}
+  .header{
+    background:var(--accent);color:#fff;border-radius:14px;padding:18px 16px;margin-bottom:14px;
+  }
+  .header h1{margin:0 0 6px;font-size:24px;letter-spacing:.2px}
+  .header p{margin:0;color:#dbe3ee;font-size:14px}
+  .banner{
+    background:#fff8e7;border:1px solid #ead9a5;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px
+  }
+  .banner strong{display:block;margin-bottom:4px}
+  .toolbar{
+    position:sticky;top:0;z-index:50;background:rgba(244,246,248,.96);backdrop-filter:blur(8px);padding:10px 0 12px;
+  }
+  .toolbar-inner{
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);
+    border:1px solid var(--line);border-radius:14px;padding:10px;
+  }
+  button, .file-label{
+    appearance:none;border:1px solid #c7ccd3;background:#fff;color:var(--text);
+    border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;cursor:pointer;
+  }
+  .primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .status{margin-left:auto;color:var(--muted);font-size:13px}
+  .section{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;
+    margin-bottom:14px;box-shadow:0 1px 1px rgba(0,0,0,.03);
+  }
+  .section h2{margin:0 0 10px;font-size:18px}
+  .small{color:var(--muted);font-size:13px}
+  .agenda-grid{display:grid;grid-template-columns:92px 1fr;gap:10px 14px;align-items:start}
+  .time{
+    font-weight:700;font-size:18px;background:var(--soft);border-radius:10px;padding:10px 8px;text-align:center;
+  }
+  .property{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+  .property h3{margin:0 0 4px;font-size:17px}
+  .meta{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:10px 0 8px;font-size:14px;
+  }
+  .meta div{background:#fafbfc;border:1px solid #e5e7eb;border-radius:10px;padding:8px 9px}
+  .route a{color:#0b57d0;text-decoration:none;word-break:break-word}
+  .checklist-block{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+  .checklist-block h4{margin:0 0 8px;font-size:15px}
+  .qgrid{display:grid;gap:10px}
+  .qitem{border:1px solid #e5e7eb;border-radius:12px;padding:10px;background:#fff}
+  .qhead{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+  .qtext{font-size:15px;flex:1}
+  input[type="checkbox"]{width:20px;height:20px;margin-top:1px;flex:0 0 auto}
+  .note{
+    width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;font:inherit;
+    background:var(--soft2);min-height:56px;resize:vertical;
+  }
+  .score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .score-grid label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+  .score-grid input, textarea{
+    width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;font:inherit;background:#fff;
+  }
+  textarea{min-height:92px;resize:vertical}
+  .priority{background:#fff8e7;border:1px solid #ead9a5;border-radius:10px;padding:10px 11px;font-size:14px;margin-top:8px}
+  .footer{color:var(--muted);font-size:12px;text-align:center;margin-top:10px}
+  .pill{display:inline-block;padding:4px 8px;border-radius:999px;font-size:12px;font-weight:600}
+  .pill.ok{background:#e9f8ef;color:var(--ok)}
+  .pill.warn{background:#fff4dd;color:var(--warn)}
+  #importFile{display:none}
+  @media (max-width:640px){
+    .agenda-grid{grid-template-columns:1fr}
+    .time{text-align:left}
+    .meta,.score-grid{grid-template-columns:1fr}
+    .header h1{font-size:22px}
+    .status{width:100%;margin-left:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>Property Viewing Agenda & Checklist</h1>
+    <p>Friday 10 April 2026 · Investor review format · Mobile-friendly hosted version</p>
+  </div>
+
+  <div class="banner">
+    <strong>Use this as a hosted web page for reliable save on iPhone.</strong>
+    <span class="pill ok">Best</span> Open from a normal web link and add it to your Home Screen. 
+    <span class="pill warn">Avoid</span> opening from <code>file://</code> if you want dependable save behaviour on iPhone.
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <button class="primary" onclick="saveLocal()">Save on this device</button>
+      <button onclick="exportData()">Export notes</button>
+      <label class="file-label" for="importFile">Import notes</label>
+      <input id="importFile" type="file" accept=".json" onchange="importData(event)">
+      <button onclick="clearAllData()">Clear all</button>
+      <span class="status" id="status">Not saved yet</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Agenda</h2>
+    <div class="agenda-grid">
+      <div class="time">14:30</div>
+      <div class="property">
+        <h3>5 Thamesfield House, Russell Road, Shepperton, Surrey, TW17 9HP</h3>
+        <div class="meta">
+          <div><strong>Price</strong><br>£450,000</div>
+          <div><strong>Size</strong><br>103.8 sq m</div>
+          <div><strong>Tenure</strong><br>Share of freehold</div>
+          <div><strong>Lease</strong><br>999 years from 01/11/2008</div>
+          <div><strong>Running cost</strong><br>Buildings insurance £890/yr</div>
+          <div><strong>Council tax</strong><br>Band D</div>
+        </div>
+        <div class="route"><a href="https://maps.apple.com/?daddr=29%20Church%20Street%2C%20Hampton%2C%20TW12%202EB">Open route to next viewing in Apple Maps</a></div>
+      </div>
+
+      <div class="time">15:45</div>
+      <div class="property">
+        <h3>29 Church Street, Hampton, Middlesex, TW12 2EB</h3>
+        <div class="meta">
+          <div><strong>Price</strong><br>£465,000</div>
+          <div><strong>Size</strong><br>76.7 sq m</div>
+          <div><strong>Tenure</strong><br>Share of freehold</div>
+          <div><strong>Lease</strong><br>Long lease stated</div>
+          <div><strong>Running cost</strong><br>Confirm insurance split / service charge</div>
+          <div><strong>Council tax</strong><br>Band D</div>
+        </div>
+        <div class="route"><a href="https://maps.apple.com/?daddr=76D%20Station%20Road%2C%20Hampton%2C%20TW12%202AX">Open route to next viewing in Apple Maps</a></div>
+      </div>
+
+      <div class="time">16:00</div>
+      <div class="property">
+        <h3>The Stables, 76D Station Road, Hampton, Middlesex, TW12 2AX</h3>
+        <div class="meta">
+          <div><strong>Price</strong><br>£465,000 OIRO</div>
+          <div><strong>Size</strong><br>66.7 sq m</div>
+          <div><strong>Tenure</strong><br>Confirm</div>
+          <div><strong>Lease</strong><br>Confirm</div>
+          <div><strong>Running cost</strong><br>Confirm service charge / ground rent</div>
+          <div><strong>Council tax</strong><br>Confirm</div>
+        </div>
+        <div class="route"><a href="https://maps.apple.com/?daddr=Percy%20Road%2C%20Hampton">Open route to next viewing in Apple Maps</a></div>
+      </div>
+
+      <div class="time">16:30</div>
+      <div class="property">
+        <h3>Sherborne Court, Percy Road, Hampton</h3>
+        <div class="meta">
+          <div><strong>Price</strong><br>£425,000</div>
+          <div><strong>Size</strong><br>67.3 sq m + garage</div>
+          <div><strong>Tenure</strong><br>Leasehold</div>
+          <div><strong>Lease</strong><br>Confirm exact remaining years</div>
+          <div><strong>Running cost</strong><br>Confirm service charge / ground rent</div>
+          <div><strong>Council tax</strong><br>Band D</div>
+        </div>
+        <div class="priority"><strong>Priority:</strong> Confirm exact lease term, service charge, ground rent, building responsibility, and garage title arrangement.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Universal investor checklist</h2>
+    <div class="qgrid">
+      <div class="qitem"><div class="qhead"><input type="checkbox" data-key="u1_check"><div class="qtext">Exact tenure and remaining lease term confirmed</div></div><textarea class="note" data-key="u1_note" placeholder="Type your note here"></textarea></div>
+      <div class="qitem"><div class="qhead"><input type="checkbox" data-key="u2_check"><div class="qtext">Service charge, ground rent, and buildings insurance confirmed in £/year</div></div><textarea class="note" data-key="u2_note" placeholder="Type your note here"></textarea></div>
+      <div class="qitem"><div class="qhead"><input type="checkbox" data-key="u3_check"><div class="qtext">Any Section 20 major works or planned capital works asked</div></div><textarea class="note" data-key="u3_note" placeholder="Type your note here"></textarea></div>
+      <div class="qitem"><div class="qhead"><input type="checkbox" data-key="u4_check"><div class="qtext">Roof, windows, boiler, electrics, damp, cracks, and general maintenance reviewed</div></div><textarea class="note" data-key="u4_note" placeholder="Type your note here"></textarea></div>
+      <div class="qitem"><div class="qhead"><input type="checkbox" data-key="u5_check"><div class="qtext">Natural light, privacy, noise, and street quality checked with windows closed and open</div></div><textarea class="note" data-key="u5_note" placeholder="Type your note here"></textarea></div>
+      <div class="qitem"><div class="qhead"><input type="checkbox" data-key="u6_check"><div class="qtext">Storage, bedroom usability, and kitchen practicality checked</div></div><textarea class="note" data-key="u6_note" placeholder="Type your note here"></textarea></div>
+      <div class="qitem"><div class="qhead"><input type="checkbox" data-key="u7_check"><div class="qtext">Parking / garage rights and any restrictions confirmed</div></div><textarea class="note" data-key="u7_note" placeholder="Type your note here"></textarea></div>
+      <div class="qitem"><div class="qhead"><input type="checkbox" data-key="u8_check"><div class="qtext">Resale appeal and upgrade potential assessed</div></div><textarea class="note" data-key="u8_note" placeholder="Type your note here"></textarea></div>
+    </div>
+  </div>
+<div class="section"><h2>1. Thamesfield House – Shepperton</h2><p class="small">Large unit. Focus on block quality, maintenance burden, flood perception, and resale liquidity versus Hampton.</p><div class="qgrid"><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p1_q1_check"><div class="qtext">What is the exact lease length / tenure position?</div></div><textarea class="note" data-key="p1_q1_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p1_q2_check"><div class="qtext">What are the annual service charge, ground rent, insurance, and council tax?</div></div><textarea class="note" data-key="p1_q2_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p1_q3_check"><div class="qtext">Are there any planned major works, disputes, or building issues?</div></div><textarea class="note" data-key="p1_q3_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p1_q4_check"><div class="qtext">Who is responsible for roof, structure, external walls, and common parts?</div></div><textarea class="note" data-key="p1_q4_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p1_q5_check"><div class="qtext">How long has it been on the market and have there been any offers?</div></div><textarea class="note" data-key="p1_q5_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p1_q6_check"><div class="qtext">General condition consistent with asking price</div></div><textarea class="note" data-key="p1_q6_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p1_q7_check"><div class="qtext">No visible damp, mould, major cracking, or movement concerns</div></div><textarea class="note" data-key="p1_q7_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p1_q8_check"><div class="qtext">Windows, heating, electrics, and water pressure acceptable</div></div><textarea class="note" data-key="p1_q8_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p1_q9_check"><div class="qtext">Room sizes feel commercially usable, not just technically measurable</div></div><textarea class="note" data-key="p1_q9_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p1_q10_check"><div class="qtext">Kitchen and bathroom are acceptable or clearly upgradeable</div></div><textarea class="note" data-key="p1_q10_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p1_q11_check"><div class="qtext">Noise and privacy acceptable for long-term ownership</div></div><textarea class="note" data-key="p1_q11_note" placeholder="Type your note here"></textarea></div>
+    </div>
+    <div class="checklist-block">
+      <h4>Investor scoring</h4>
+      <div class="score-grid">
+        <div><label>Location / 10</label><input type="number" min="0" max="10" data-key="p1_s1"></div>
+        <div><label>Layout efficiency / 10</label><input type="number" min="0" max="10" data-key="p1_s2"></div>
+        <div><label>Condition / 10</label><input type="number" min="0" max="10" data-key="p1_s3"></div>
+        <div><label>Running cost structure / 10</label><input type="number" min="0" max="10" data-key="p1_s4"></div>
+        <div><label>Value for money / 10</label><input type="number" min="0" max="10" data-key="p1_s5"></div>
+        <div><label>Resale potential / 10</label><input type="number" min="0" max="10" data-key="p1_s6"></div>
+      </div>
+    </div>
+    <div class="checklist-block">
+      <h4>Red flags / notes</h4>
+      <textarea data-key="p1_final" placeholder="Use this for deal-breakers, repair risk, agent comments, offer position, and immediate next steps."></textarea>
+    </div></div>
+    <div class="section"><h2>2. 29 Church Street – Hampton</h2><p class="small">Strong Hampton location. Focus on title structure, garden quality, garage value, and building maintenance split.</p><div class="qgrid"><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p2_q1_check"><div class="qtext">What is the exact lease length / tenure position?</div></div><textarea class="note" data-key="p2_q1_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p2_q2_check"><div class="qtext">What are the annual service charge, ground rent, insurance, and council tax?</div></div><textarea class="note" data-key="p2_q2_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p2_q3_check"><div class="qtext">Are there any planned major works, disputes, or building issues?</div></div><textarea class="note" data-key="p2_q3_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p2_q4_check"><div class="qtext">Who is responsible for roof, structure, external walls, and common parts?</div></div><textarea class="note" data-key="p2_q4_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p2_q5_check"><div class="qtext">How long has it been on the market and have there been any offers?</div></div><textarea class="note" data-key="p2_q5_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p2_q6_check"><div class="qtext">General condition consistent with asking price</div></div><textarea class="note" data-key="p2_q6_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p2_q7_check"><div class="qtext">No visible damp, mould, major cracking, or movement concerns</div></div><textarea class="note" data-key="p2_q7_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p2_q8_check"><div class="qtext">Windows, heating, electrics, and water pressure acceptable</div></div><textarea class="note" data-key="p2_q8_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p2_q9_check"><div class="qtext">Room sizes feel commercially usable, not just technically measurable</div></div><textarea class="note" data-key="p2_q9_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p2_q10_check"><div class="qtext">Kitchen and bathroom are acceptable or clearly upgradeable</div></div><textarea class="note" data-key="p2_q10_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p2_q11_check"><div class="qtext">Noise and privacy acceptable for long-term ownership</div></div><textarea class="note" data-key="p2_q11_note" placeholder="Type your note here"></textarea></div>
+    </div>
+    <div class="checklist-block">
+      <h4>Investor scoring</h4>
+      <div class="score-grid">
+        <div><label>Location / 10</label><input type="number" min="0" max="10" data-key="p2_s1"></div>
+        <div><label>Layout efficiency / 10</label><input type="number" min="0" max="10" data-key="p2_s2"></div>
+        <div><label>Condition / 10</label><input type="number" min="0" max="10" data-key="p2_s3"></div>
+        <div><label>Running cost structure / 10</label><input type="number" min="0" max="10" data-key="p2_s4"></div>
+        <div><label>Value for money / 10</label><input type="number" min="0" max="10" data-key="p2_s5"></div>
+        <div><label>Resale potential / 10</label><input type="number" min="0" max="10" data-key="p2_s6"></div>
+      </div>
+    </div>
+    <div class="checklist-block">
+      <h4>Red flags / notes</h4>
+      <textarea data-key="p2_final" placeholder="Use this for deal-breakers, repair risk, agent comments, offer position, and immediate next steps."></textarea>
+    </div></div>
+    <div class="section"><h2>3. The Stables – Station Road</h2><p class="small">Smaller unit at higher pricing. Focus on service charge drag, lease structure, and whether finish justifies price.</p><div class="qgrid"><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p3_q1_check"><div class="qtext">What is the exact lease length / tenure position?</div></div><textarea class="note" data-key="p3_q1_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p3_q2_check"><div class="qtext">What are the annual service charge, ground rent, insurance, and council tax?</div></div><textarea class="note" data-key="p3_q2_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p3_q3_check"><div class="qtext">Are there any planned major works, disputes, or building issues?</div></div><textarea class="note" data-key="p3_q3_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p3_q4_check"><div class="qtext">Who is responsible for roof, structure, external walls, and common parts?</div></div><textarea class="note" data-key="p3_q4_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p3_q5_check"><div class="qtext">How long has it been on the market and have there been any offers?</div></div><textarea class="note" data-key="p3_q5_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p3_q6_check"><div class="qtext">General condition consistent with asking price</div></div><textarea class="note" data-key="p3_q6_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p3_q7_check"><div class="qtext">No visible damp, mould, major cracking, or movement concerns</div></div><textarea class="note" data-key="p3_q7_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p3_q8_check"><div class="qtext">Windows, heating, electrics, and water pressure acceptable</div></div><textarea class="note" data-key="p3_q8_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p3_q9_check"><div class="qtext">Room sizes feel commercially usable, not just technically measurable</div></div><textarea class="note" data-key="p3_q9_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p3_q10_check"><div class="qtext">Kitchen and bathroom are acceptable or clearly upgradeable</div></div><textarea class="note" data-key="p3_q10_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p3_q11_check"><div class="qtext">Noise and privacy acceptable for long-term ownership</div></div><textarea class="note" data-key="p3_q11_note" placeholder="Type your note here"></textarea></div>
+    </div>
+    <div class="checklist-block">
+      <h4>Investor scoring</h4>
+      <div class="score-grid">
+        <div><label>Location / 10</label><input type="number" min="0" max="10" data-key="p3_s1"></div>
+        <div><label>Layout efficiency / 10</label><input type="number" min="0" max="10" data-key="p3_s2"></div>
+        <div><label>Condition / 10</label><input type="number" min="0" max="10" data-key="p3_s3"></div>
+        <div><label>Running cost structure / 10</label><input type="number" min="0" max="10" data-key="p3_s4"></div>
+        <div><label>Value for money / 10</label><input type="number" min="0" max="10" data-key="p3_s5"></div>
+        <div><label>Resale potential / 10</label><input type="number" min="0" max="10" data-key="p3_s6"></div>
+      </div>
+    </div>
+    <div class="checklist-block">
+      <h4>Red flags / notes</h4>
+      <textarea data-key="p3_final" placeholder="Use this for deal-breakers, repair risk, agent comments, offer position, and immediate next steps."></textarea>
+    </div></div>
+    <div class="section"><h2>4. Percy Road – Hampton</h2><p class="small">Good measured area with garage. Focus on low running cost structure, lease detail, and value-add scope.</p><div class="qgrid"><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p4_q1_check"><div class="qtext">What is the exact lease length / tenure position?</div></div><textarea class="note" data-key="p4_q1_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p4_q2_check"><div class="qtext">What are the annual service charge, ground rent, insurance, and council tax?</div></div><textarea class="note" data-key="p4_q2_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p4_q3_check"><div class="qtext">Are there any planned major works, disputes, or building issues?</div></div><textarea class="note" data-key="p4_q3_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p4_q4_check"><div class="qtext">Who is responsible for roof, structure, external walls, and common parts?</div></div><textarea class="note" data-key="p4_q4_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p4_q5_check"><div class="qtext">How long has it been on the market and have there been any offers?</div></div><textarea class="note" data-key="p4_q5_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p4_q6_check"><div class="qtext">General condition consistent with asking price</div></div><textarea class="note" data-key="p4_q6_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p4_q7_check"><div class="qtext">No visible damp, mould, major cracking, or movement concerns</div></div><textarea class="note" data-key="p4_q7_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p4_q8_check"><div class="qtext">Windows, heating, electrics, and water pressure acceptable</div></div><textarea class="note" data-key="p4_q8_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p4_q9_check"><div class="qtext">Room sizes feel commercially usable, not just technically measurable</div></div><textarea class="note" data-key="p4_q9_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p4_q10_check"><div class="qtext">Kitchen and bathroom are acceptable or clearly upgradeable</div></div><textarea class="note" data-key="p4_q10_note" placeholder="Type your note here"></textarea></div><div class="qitem"><div class="qhead"><input type="checkbox" data-key="p4_q11_check"><div class="qtext">Noise and privacy acceptable for long-term ownership</div></div><textarea class="note" data-key="p4_q11_note" placeholder="Type your note here"></textarea></div>
+    </div>
+    <div class="checklist-block">
+      <h4>Investor scoring</h4>
+      <div class="score-grid">
+        <div><label>Location / 10</label><input type="number" min="0" max="10" data-key="p4_s1"></div>
+        <div><label>Layout efficiency / 10</label><input type="number" min="0" max="10" data-key="p4_s2"></div>
+        <div><label>Condition / 10</label><input type="number" min="0" max="10" data-key="p4_s3"></div>
+        <div><label>Running cost structure / 10</label><input type="number" min="0" max="10" data-key="p4_s4"></div>
+        <div><label>Value for money / 10</label><input type="number" min="0" max="10" data-key="p4_s5"></div>
+        <div><label>Resale potential / 10</label><input type="number" min="0" max="10" data-key="p4_s6"></div>
+      </div>
+    </div>
+    <div class="checklist-block">
+      <h4>Red flags / notes</h4>
+      <textarea data-key="p4_final" placeholder="Use this for deal-breakers, repair risk, agent comments, offer position, and immediate next steps."></textarea>
+    </div></div>
+    
+  <div class="footer">Hosted use recommended for reliable iPhone save. Export notes remains your backup.</div>
+</div>
+
+<script>
+const statusEl = document.getElementById('status');
+const STORAGE_KEY = 'property_viewing_agenda_checklist_10_apr_2026_hosted_v1';
+
+function storageAvailable() {
+  try {
+    const test = '__storage_test__';
+    localStorage.setItem(test, test);
+    localStorage.removeItem(test);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+function collectData(){
+  const data = {};
+  document.querySelectorAll('[data-key]').forEach(el => {
+    data[el.dataset.key] = el.type === 'checkbox' ? el.checked : el.value;
+  });
+  data._savedAt = new Date().toISOString();
+  return data;
+}
+function applyData(data){
+  if(!data) return;
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const key = el.dataset.key;
+    if(!(key in data)) return;
+    if(el.type === 'checkbox') el.checked = !!data[key];
+    else el.value = data[key];
+  });
+  if(data._savedAt){
+    statusEl.textContent = 'Loaded · ' + new Date(data._savedAt).toLocaleString();
+  }
+}
+function saveLocal(){
+  if(!storageAvailable()){
+    statusEl.textContent = 'Local save unavailable in this mode';
+    return;
+  }
+  const data = collectData();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  statusEl.textContent = 'Saved on this device · ' + new Date(data._savedAt).toLocaleString();
+}
+function loadLocal(){
+  if(!storageAvailable()){
+    statusEl.textContent = 'Open from a normal web link for reliable save';
+    return;
+  }
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) applyData(JSON.parse(raw));
+    else statusEl.textContent = 'Ready';
+  } catch(e) {
+    statusEl.textContent = 'Could not load saved data';
+  }
+}
+function exportData(){
+  const data = collectData();
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  const stamp = new Date().toISOString().replace(/[:.]/g,'-');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'property-viewing-notes-' + stamp + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(a.href);
+  statusEl.textContent = 'Exported backup · ' + new Date(data._savedAt).toLocaleString();
+}
+function importData(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const data = JSON.parse(e.target.result);
+      applyData(data);
+      if(storageAvailable()) localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      statusEl.textContent = 'Imported';
+    } catch(err){
+      alert('Import failed. Please select a valid JSON export file.');
+    }
+  };
+  reader.readAsText(file);
+}
+function clearAllData(){
+  if(!confirm('Clear all notes and scores from this device?')) return;
+  document.querySelectorAll('[data-key]').forEach(el => {
+    if(el.type === 'checkbox') el.checked = false;
+    else el.value = '';
+  });
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+  statusEl.textContent = 'Cleared';
+}
+let timer;
+document.querySelectorAll('[data-key]').forEach(el => {
+  const handler = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if(storageAvailable()){
+        const data = collectData();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        statusEl.textContent = 'Auto-saved · ' + new Date(data._savedAt).toLocaleTimeString();
+      } else {
+        statusEl.textContent = 'Use Export notes if save is blocked';
+      }
+    }, 250);
+  };
+  el.addEventListener('change', handler);
+  el.addEventListener('input', handler);
+});
+loadLocal();
+</script>
+</body>
+</html>
